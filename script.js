@@ -35,185 +35,131 @@
     if (window.innerWidth > 900) closeMenu();
   });
 
-  // Hero discovery lab
-  const lab = $("[data-lab]");
-  if (lab) {
-    const arena = $("[data-arena]", lab);
-    const obstacle = $("[data-obstacle]", lab);
-    const robot = $("[data-robot]", lab);
-    const runButton = $("[data-run-test]", lab);
-    const moveButton = $("[data-move-obstacle]", lab);
-    const result = $("[data-lab-prompt]", lab);
-    const resultTitle = $("[data-lab-result-title]", lab);
-    const resultCopy = $("[data-lab-result-copy]", lab);
-    const setupLabel = $("[data-setup-label]", lab);
-    const predictionButtons = $$('[data-prediction]', lab);
-    const steps = $$('[data-step]', lab);
-    let obstacleMoved = false;
-    let selectedPrediction = null;
-    let running = false;
-    let timers = [];
+  // Add numbered posters from offer-01 through offer-12 in assets/offers/.
+  const offersSection = $("[data-offers]");
+  if (offersSection) {
+    const viewport = $("[data-offers-viewport]", offersSection);
+    const track = $("[data-offers-track]", offersSection);
+    const group = $("[data-offers-group]", offersSection);
+    const status = $("[data-offers-status]", offersSection);
+    const motionToggle = $("[data-offers-toggle]", offersSection);
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const supportedFormats = ["webp", "jpg", "jpeg", "png"];
 
-    const later = (callback, delay) => {
-      const timer = window.setTimeout(callback, delay);
-      timers.push(timer);
-    };
-
-    const clearTimers = () => {
-      timers.forEach(window.clearTimeout);
-      timers = [];
-    };
-
-    const snapRobotToStart = () => {
-      robot.classList.add("is-resetting");
-      robot.classList.remove("is-sensing", "is-running", "is-avoiding", "is-goal");
-      void robot.offsetWidth;
-      robot.classList.remove("is-resetting");
-    };
-
-    const updateArenaLabel = (message) => arena?.setAttribute("aria-label", message);
-
-    const setResult = (state, title, copy) => {
-      result.classList.remove("is-testing", "is-match", "is-surprise");
-      if (state) result.classList.add(`is-${state}`);
-      resultTitle.textContent = title;
-      resultCopy.textContent = copy;
-    };
-
-    const resetRobot = ({ clearPrediction = false } = {}) => {
-      clearTimers();
-      snapRobotToStart();
-
-      if (clearPrediction) selectedPrediction = null;
-
-      steps.forEach((step) => step.classList.remove("is-active"));
-      predictionButtons.forEach((button) => {
-        const isSelected = button.dataset.prediction === selectedPrediction;
-        button.setAttribute("aria-pressed", String(isSelected));
-        button.disabled = false;
-      });
-
-      if (selectedPrediction) steps[0]?.classList.add("is-active");
-
-      running = false;
-      lab.setAttribute("aria-busy", "false");
-      runButton.disabled = !selectedPrediction;
-      moveButton.disabled = false;
-      $("span", runButton).textContent = "Test my prediction";
-
-      if (selectedPrediction) {
-        const predictionText = selectedPrediction === "straight" ? "goes straight" : "takes a detour";
-        setResult("", "Prediction recorded", `You predict the robot ${predictionText}. Now test it.`);
-      } else {
-        setResult("", "Choose a prediction", "Then test it against what the robot actually does.");
-      }
-
-      updateArenaLabel(
-        obstacleMoved
-          ? "The obstacle is off the route. The robot is waiting at the start."
-          : "The obstacle is on the route. The robot is waiting at the start."
-      );
-    };
-
-    moveButton.addEventListener("click", () => {
-      if (running) return;
-      obstacleMoved = !obstacleMoved;
-      obstacle.classList.toggle("is-moved", obstacleMoved);
-      moveButton.setAttribute("aria-pressed", String(obstacleMoved));
-      moveButton.textContent = obstacleMoved ? "Put it back on the route" : "Move it off the route";
-      setupLabel.textContent = obstacleMoved ? "Obstacle off the route" : "Obstacle on the route";
-      resetRobot({ clearPrediction: true });
+    motionToggle.addEventListener("click", () => {
+      const paused = track.classList.toggle("is-paused");
+      motionToggle.setAttribute("aria-pressed", String(paused));
+      motionToggle.textContent = paused ? "Resume posters" : "Pause posters";
     });
 
-    predictionButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        if (running) return;
-        selectedPrediction = button.dataset.prediction;
-        resetRobot();
-      });
-    });
+    const findPoster = async (index) => {
+      const number = String(index).padStart(2, "0");
 
-    const finishRun = (observedRoute) => {
-      const matched = selectedPrediction === observedRoute;
-      const observedText = observedRoute === "straight"
-        ? "The obstacle was off the route, so the robot kept going straight."
-        : "The obstacle was on the route, so the sensor triggered and the robot took a detour.";
+      for (const extension of supportedFormats) {
+        const src = `assets/offers/offer-${number}.${extension}`;
+        const loaded = await new Promise((resolve) => {
+          const candidate = new Image();
+          candidate.decoding = "async";
+          candidate.onload = () => resolve(true);
+          candidate.onerror = () => resolve(false);
+          candidate.src = src;
+        });
 
-      running = false;
-      timers = [];
-      lab.setAttribute("aria-busy", "false");
-      runButton.disabled = false;
-      moveButton.disabled = false;
-      predictionButtons.forEach((button) => { button.disabled = false; });
-      steps[2]?.classList.add("is-active");
-      $("span", runButton).textContent = "Test again";
+        if (loaded) return { src, number };
+      }
 
-      setResult(
-        matched ? "match" : "surprise",
-        matched ? "Your prediction matched the evidence" : "The evidence surprised you—that is useful",
-        `Observed: ${observedText} Only the obstacle position changed; the sensing rule stayed the same.`
-      );
-
-      updateArenaLabel(
-        observedRoute === "straight"
-          ? "Test complete. The robot travelled straight to the goal because the obstacle was off the route."
-          : "Test complete. The robot detected the obstacle, took a detour and reached the goal."
-      );
+      return null;
     };
 
-    runButton.addEventListener("click", () => {
-      if (running || !selectedPrediction) return;
+    const prepareOfferRail = async () => {
+      const discovered = (await Promise.all(
+        Array.from({ length: 12 }, (_, index) => findPoster(index + 1))
+      )).filter(Boolean);
 
-      clearTimers();
-      snapRobotToStart();
-      running = true;
-      lab.setAttribute("aria-busy", "true");
-      runButton.disabled = true;
-      moveButton.disabled = true;
-      predictionButtons.forEach((button) => { button.disabled = true; });
-      $("span", runButton).textContent = "Testing…";
-      steps[0]?.classList.add("is-active");
-      steps[1]?.classList.add("is-active");
-      steps[2]?.classList.remove("is-active");
-      setResult("testing", "Testing your prediction", "Watch the route, then compare it with what you expected.");
-      updateArenaLabel("The test is running. The robot is sensing the route ahead.");
+      if (discovered.length) {
+        const accessiblePosters = await Promise.all(discovered.map(async ({ src, number }) => {
+          let alt = `WhyWorksLab current offer or announcement poster ${number}.`;
 
-      const observedRoute = obstacleMoved ? "straight" : "detour";
+          try {
+            const response = await fetch(`assets/offers/offer-${number}.txt`, { cache: "no-store" });
+            if (response.ok) {
+              const suppliedAlt = (await response.text()).trim();
+              if (suppliedAlt) alt = suppliedAlt;
+            }
+          } catch {
+            // Local file previews cannot fetch text sidecars; the generic alt remains available.
+          }
 
-      if (reduceMotion) {
-        robot.classList.add("is-goal");
-        finishRun(observedRoute);
-        return;
+          return { src, number, alt };
+        }));
+
+        const posters = accessiblePosters.map(({ src, number, alt }) => {
+          const figure = document.createElement("figure");
+          figure.className = "offer-poster";
+
+          const image = document.createElement("img");
+          image.src = src;
+          image.width = 1200;
+          image.height = 1800;
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.alt = alt;
+          figure.append(image);
+          return { figure, number };
+        });
+
+        for (const { figure, number } of posters) {
+          const defaultCard = $(`[data-offer-slot="${number}"]`, group);
+          if (defaultCard) {
+            defaultCard.replaceWith(figure);
+          } else {
+            group.append(figure);
+          }
+        }
+        status.textContent = `${discovered.length} current ${discovered.length === 1 ? "announcement" : "announcements"}.`;
       }
 
-      later(() => {
-        robot.classList.add("is-sensing");
-      }, 150);
+      let loopGroup = null;
+      const updateMotion = () => {
+        const groupWidth = group.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const widestCard = Math.max(0, ...Array.from(group.children, (card) => card.getBoundingClientRect().width));
+        // Limit the visible width so consecutive copies of a card cannot appear together.
+        const loopWidth = Math.floor(groupWidth + gap - widestCard);
+        const canLoop = !motionPreference.matches && group.children.length > 1 && loopWidth > 0;
 
-      later(() => {
-        robot.classList.add("is-running");
-      }, 650);
+        if (canLoop) viewport.style.setProperty("--offers-loop-width", `${loopWidth}px`);
 
-      if (observedRoute === "straight") {
-        later(() => {
-          robot.classList.remove("is-running");
-          robot.classList.add("is-goal");
-        }, 1550);
-        later(() => finishRun(observedRoute), 2500);
-      } else {
-        later(() => {
-          robot.classList.remove("is-running");
-          robot.classList.add("is-avoiding");
-        }, 1550);
-        later(() => {
-          robot.classList.remove("is-avoiding");
-          robot.classList.add("is-goal");
-        }, 2450);
-        later(() => finishRun(observedRoute), 3400);
-      }
-    });
+        if (canLoop && !loopGroup) {
+          viewport.scrollLeft = 0;
+          loopGroup = group.cloneNode(true);
+          loopGroup.removeAttribute("data-offers-group");
+          loopGroup.setAttribute("aria-hidden", "true");
+          loopGroup.inert = true;
+          $$("img", loopGroup).forEach((image) => image.setAttribute("alt", ""));
+          track.append(loopGroup);
+        } else if (!canLoop && loopGroup) {
+          loopGroup.remove();
+          loopGroup = null;
+        }
 
-    resetRobot({ clearPrediction: true });
+        viewport.classList.toggle("is-looping", canLoop);
+        motionToggle.hidden = !canLoop;
+        if (!canLoop && groupWidth > viewport.clientWidth) {
+          viewport.tabIndex = 0;
+        } else {
+          viewport.removeAttribute("tabindex");
+        }
+      };
+
+      updateMotion();
+      const observer = new ResizeObserver(updateMotion);
+      observer.observe(viewport);
+      observer.observe(group);
+      motionPreference.addEventListener("change", updateMotion);
+    };
+
+    prepareOfferRail();
   }
 
   // Classroom story image reveals
@@ -251,13 +197,13 @@
   const finder = $("[data-finder]");
   const finderData = {
     foundation: {
-      level: "Entry 1",
+      level: "Level 1",
       title: "Begin with Foundation Robotics",
-      copy: "The same 36-session Foundation course is adapted to the learner's age and readiness through tactile, experimental or measured engineering work.",
+      copy: "The 36-session Foundation level develops mechanisms, circuits, sensing, coding and safe testing through practical experiments.",
       path: "foundation",
     },
     advanced: {
-      level: "Review",
+      level: "Levels 2–4",
       title: "Request an Advanced readiness review",
       copy: "Eligible learners enter one continuous Advanced programme. WhyWorksLab then guides progression through Applied, Competition and Humanoid Engineering.",
       path: "advanced",
@@ -542,12 +488,12 @@
     const copyButton = $("[data-copy-enquiry]", enquiryForm);
     const copyStatus = $("[data-copy-status]", enquiryForm);
     const sendWhatsApp = $("[data-send-whatsapp]", enquiryForm);
-    const whatsAppNumber = "91997769844";
+    const whatsAppNumber = "917904562225";
     let preparedText = "";
 
     const entryContext = (category) => category === "Advanced readiness review"
       ? "We understand that Applied, Competition and Humanoid are sequential internal phases within Advanced, and that WhyWorksLab decides progression after practical evidence and safety checks."
-      : "We understand that Foundation teaching is adapted to the learner's age, experience and readiness.";
+      : "We understand that Foundation teaching is adapted to the learner's current experience and readiness.";
 
     enquiryForm.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -556,7 +502,7 @@
       const stage = formData.get("stage");
       const category = formData.get("category");
       const mode = formData.get("mode");
-      preparedText = `Hello WhyWorksLab, I am enquiring as a ${String(role).toLowerCase()} for a learner/team at the ${stage} stage. We would like to discuss ${category} and prefer ${String(mode).toLowerCase()}. ${entryContext(category)} Please share the available batch, fees, schedule, hardware or kit requirements, the entry process, and what the first hands-on learning experience will involve.`;
+      preparedText = `Hello WhyWorksLab, I am enquiring as a ${String(role).toLowerCase()} for a learner/team with ${String(stage).toLowerCase()}. We would like to discuss ${category} and prefer ${String(mode).toLowerCase()}. ${entryContext(category)} Please share the available batch, fees, schedule, hardware or kit requirements, the entry process, and what the first hands-on learning experience will involve.`;
       outputText.textContent = preparedText;
       sendWhatsApp.href = `https://wa.me/${whatsAppNumber}?text=${encodeURIComponent(preparedText)}`;
       output.hidden = false;

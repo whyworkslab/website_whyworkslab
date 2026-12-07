@@ -26,8 +26,9 @@
         <img src="assets/whyworkslab-logo.png" alt="WhyWorksLab Robotics & Science" />
       </a>
       <nav class="nav" aria-label="Primary navigation" data-nav>
-        <a href="#teaching-demo">How we teach</a>
-        <a href="#pathway">Pathway</a>
+        <a href="#offers">Offers</a>
+        <a href="#experience">How we teach</a>
+        <a href="#pathway">Learning levels</a>
         <a href="#safety">Safety</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -52,7 +53,7 @@
               Find the right starting point
               <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4" /></svg>
             </a>
-            <a class="button button--ghost" href="#teaching-demo">Try how we teach</a>
+            <a class="button button--ghost" href="#pathway">Explore the learning levels</a>
           </div>
           <p class="hero__microcopy">No prior robotics or coding experience is required for Foundation. In-centre and online options are available.</p>
         </div>
@@ -60,15 +61,15 @@
         <figure class="hero-vision" aria-labelledby="vision-title">
           <div class="hero-vision__media">
             <img
-              src="assets/humanoid-learning-path.jpg"
-              width="1122"
-              height="1402"
+              src="assets/humanoid-outcome-lab.jpg"
+              width="1672"
+              height="941"
               fetchpriority="high"
-              alt="Illustration of a learner testing a rover while a compact tethered humanoid is tested under supervision in the background."
+              alt="Photorealistic learning vision of two students and an instructor assembling and testing a compact humanoid robot on a supported safety stand."
             />
           </div>
           <figcaption class="hero-vision__caption">
-            <span>Illustrated curriculum vision</span>
+            <span>Realistic curriculum vision</span>
             <h2 id="vision-title">From first experiments to <strong>humanoid systems.</strong></h2>
             <p>Advanced pathway &middot; readiness-gated</p>
           </figcaption>
@@ -82,70 +83,43 @@
         </div>
       </section>
 
-      <section class="teaching-demo" id="teaching-demo" aria-labelledby="teaching-demo-title">
-        <div class="teaching-demo__inner">
-          <div class="teaching-demo__copy">
-            <p class="section-label">Experience it yourself</p>
-            <h2 id="teaching-demo-title">Predict. Change one thing. <span>Test what happens.</span></h2>
-            <p>This small experiment mirrors the beginning of a WhyWorksLab class: learners commit to an idea, change one variable and examine the evidence before receiving the explanation.</p>
-            <p class="teaching-demo__instruction"><b>Try it:</b> set the obstacle, choose a prediction, then test it.</p>
+      <section class="offers section" id="offers" aria-labelledby="offers-title" data-offers>
+        <div class="offers__intro">
+          <div>
+            <p class="section-label">Offers &amp; updates</p>
+            <h2 id="offers-title">What is happening <span>at the lab.</span></h2>
           </div>
-
-          <div class="discovery-lab" aria-labelledby="lab-title" data-lab>
-            <div class="lab__topline">
-              <div>
-                <span class="lab__kicker">Try the way we teach</span>
-              <h2 id="lab-title">Will the robot keep the same route?</h2>
-              </div>
-              <span class="lab__live"><i></i> Live model</span>
-            </div>
-          <p class="lab__prompt">Change one thing, make a prediction and let the evidence answer.</p>
-          <div class="lab__arena" data-arena role="img" aria-label="The obstacle is on the route. The robot is waiting at the start.">
-              <div class="arena__grid" aria-hidden="true"></div>
-              <div class="arena__path" aria-hidden="true"></div>
-            <div class="obstacle" data-obstacle aria-hidden="true"><span></span></div>
-            <div class="lab-robot" data-robot aria-hidden="true">
-                <span class="lab-robot__antenna"></span>
-                <span class="lab-robot__eye lab-robot__eye--left"></span>
-                <span class="lab-robot__eye lab-robot__eye--right"></span>
-                <span class="lab-robot__wheel lab-robot__wheel--left"></span>
-                <span class="lab-robot__wheel lab-robot__wheel--right"></span>
-                <span class="lab-robot__signal"></span>
-              </div>
-              <span class="arena__start">START</span>
-              <span class="arena__goal">GOAL</span>
-            </div>
-          <div class="lab__setup">
-            <div>
-              <span>01 &middot; Change the setup</span>
-              <strong data-setup-label>Obstacle on the route</strong>
-            </div>
-            <button class="lab-button lab-button--secondary" type="button" data-move-obstacle aria-pressed="false">Move it off the route</button>
-          </div>
-          <fieldset class="lab__prediction">
-            <legend><span>02</span> What do you predict?</legend>
-            <div class="lab__prediction-options">
-              <button type="button" data-prediction="straight" aria-pressed="false">It goes straight</button>
-              <button type="button" data-prediction="detour" aria-pressed="false">It takes a detour</button>
-            </div>
-          </fieldset>
-          <button class="lab-button lab-button--run" type="button" data-run-test disabled>
-            <span>Test my prediction</span>
-            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5 7 5-7 5V5Z" /></svg>
-          </button>
-          <div class="lab__result" data-lab-prompt role="status" aria-live="polite" aria-atomic="true">
-            <strong data-lab-result-title>Choose a prediction</strong>
-            <span data-lab-result-copy>Then test it against what the robot actually does.</span>
-            </div>
-          <div class="thinking-track" aria-label="Experiment stages">
-              <span data-step="sense"><b>01</b> Predict</span>
-              <i></i>
-              <span data-step="think"><b>02</b> Test</span>
-              <i></i>
-              <span data-step="act"><b>03</b> Explain</span>
+          <div class="offers__copy">
+            <p>Find current seminar announcements, workshop updates and special opportunities from WhyWorksLab here.</p>
+            <div class="offers__controls">
+              <span>Updated as new opportunities open</span>
+              <button type="button" aria-pressed="false" data-offers-toggle hidden>Pause posters</button>
             </div>
           </div>
         </div>
+
+        <div class="offers__viewport" role="region" aria-label="Current WhyWorksLab offers and announcements" data-offers-viewport>
+          <div class="offers__track" data-offers-track>
+            <div class="offers__group" data-offers-group>
+              <article class="offer-card offer-card--coral" data-offer-slot="01">
+                <span>Free seminars</span>
+                <strong>Free-session announcements</strong>
+                <small>New dates and details will appear here.</small>
+              </article>
+              <article class="offer-card offer-card--purple" data-offer-slot="02">
+                <span>Workshops</span>
+                <strong>Hands-on learning updates</strong>
+                <small>See what is opening next at the lab.</small>
+              </article>
+              <article class="offer-card offer-card--mint" data-offer-slot="03">
+                <span>Opportunities</span>
+                <strong>Fresh offers, shared clearly</strong>
+                <small>Check back for the latest announcement.</small>
+              </article>
+            </div>
+          </div>
+        </div>
+        <p class="offers__status" data-offers-status>New seminars, workshops and special announcements will appear here.</p>
       </section>
 
       <section class="belief-section section" id="experience" aria-labelledby="belief-title">
@@ -161,8 +135,8 @@
         <div class="belief-grid">
           <article class="belief-card belief-card--purple" data-belief-card aria-labelledby="belief-card-title-01">
             <div class="belief-card__media" id="belief-card-media-01">
-              <img src="assets/class-moment-01-observe.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Illustrated class moment: a learner watches a small rover stop before a foam block while the instructor observes." />
-              <span class="belief-card__media-label">Illustrated class moment</span>
+              <img src="assets/class-moment-01-observe.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Photorealistic learning vision of a learner watching a small rover stop before a foam block while an instructor observes." />
+              <span class="belief-card__media-label">Learning vision</span>
             </div>
             <span class="belief-card__scrim" aria-hidden="true"></span>
             <div class="belief-card__content">
@@ -180,8 +154,8 @@
           </article>
           <article class="belief-card belief-card--coral" data-belief-card aria-labelledby="belief-card-title-02">
             <div class="belief-card__media" id="belief-card-media-02">
-              <img src="assets/class-moment-02-change.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Illustrated class moment: the learner moves one foam block and measures its new position beside the rover." />
-              <span class="belief-card__media-label">Illustrated class moment</span>
+              <img src="assets/class-moment-02-change.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Photorealistic learning vision of a learner moving a foam block and measuring its new position beside a rover." />
+              <span class="belief-card__media-label">Learning vision</span>
             </div>
             <span class="belief-card__scrim" aria-hidden="true"></span>
             <div class="belief-card__content">
@@ -199,8 +173,8 @@
           </article>
           <article class="belief-card belief-card--mint" data-belief-card aria-labelledby="belief-card-title-03">
             <div class="belief-card__media" id="belief-card-media-03">
-              <img src="assets/class-moment-03-explain.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Illustrated class moment: the learner uses a notebook sketch and the rover to explain the test result to the instructor." />
-              <span class="belief-card__media-label">Illustrated class moment</span>
+              <img src="assets/class-moment-03-explain.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Photorealistic learning vision of a learner using a notebook sketch and rover to explain a test result to an instructor." />
+              <span class="belief-card__media-label">Learning vision</span>
             </div>
             <span class="belief-card__scrim" aria-hidden="true"></span>
             <div class="belief-card__content">
@@ -223,38 +197,38 @@
       <section class="level-finder section" id="level-finder" aria-labelledby="finder-title">
         <div class="finder-shell">
           <div class="finder-copy">
-            <p class="section-label section-label--light">Two entry categories</p>
-            <h2 id="finder-title">Foundation or Advanced: where should this learner begin?</h2>
-            <p>Every learner enters through Foundation or an Advanced readiness review. Age helps us adapt the teaching; practical evidence decides Advanced eligibility.</p>
+            <p class="section-label section-label--light">Readiness-based starting point</p>
+            <h2 id="finder-title">Start with the right level—not a school class.</h2>
+            <p>New learners begin with Foundation. Learners with prior experience can request an Advanced readiness review, where practical evidence decides the suitable starting point.</p>
             <div class="finder-note">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" /></svg>
-              Applied, Competition and Humanoid are sequential phases inside Advanced—not separate admission options.
+              The pathway connects Foundation, Applied, Competition and Humanoid learning in four progressive levels.
             </div>
           </div>
           <div class="finder-tool" data-finder>
-            <p class="finder-tool__question">Which entry category should we discuss?</p>
+            <p class="finder-tool__question">Which starting point should we discuss?</p>
             <div class="finder-options finder-options--entry" role="radiogroup" aria-label="Course entry category">
               <button type="button" role="radio" aria-checked="false" data-level="foundation">
-                <span class="option-age">Entry category 1</span>
+                <span class="option-age">Level 1 &middot; open starting point</span>
                 <b>Foundation Robotics</b>
                 <small>Recommended for learners who are new to structured robotics.</small>
-                <span class="entry-card__rule">Sessions 1–36 · Classes 3–9 · age-adapted teaching</span>
+                <span class="entry-card__rule">Sessions 1–36 &middot; mechanisms, circuits, sensors and coding</span>
               </button>
               <button type="button" role="radio" aria-checked="false" data-level="advanced">
-                <span class="option-age">Entry category 2 · eligibility required</span>
+                <span class="option-age">Levels 2–4 &middot; eligibility required</span>
                 <b>Advanced Robotics</b>
                 <small>For learners who can demonstrate the required practical foundations.</small>
                 <span class="entry-card__rule">Sessions 37–120 · entry begins with a readiness review</span>
               </button>
             </div>
             <div class="finder-result" data-finder-result hidden aria-live="polite">
-              <div class="finder-result__level" data-result-level>Entry 1</div>
+              <div class="finder-result__level" data-result-level>Level 1</div>
               <div>
                 <span data-result-eyebrow>Recommended starting point</span>
                 <h3 data-result-title>Begin with Foundation Robotics</h3>
                 <p data-result-copy></p>
               </div>
-              <a href="#pathway" data-result-link>See category structure <span>→</span></a>
+              <a href="#pathway" data-result-link>See the learning levels <span>→</span></a>
             </div>
           </div>
         </div>
@@ -262,11 +236,11 @@
 
       <section class="pathway section" id="pathway" aria-labelledby="pathway-title">
         <div class="section-heading pathway-heading">
-          <p class="section-label">How the programme is organised</p>
-          <h2 id="pathway-title">Two entry categories. <span>One Advanced progression.</span></h2>
-          <p>A learner begins with Foundation or qualifies for Advanced. Inside Advanced, progression is sequential and decided through practical evidence and safety readiness.</p>
+          <p class="section-label">Four connected learning levels</p>
+          <h2 id="pathway-title">Build the foundations. <span>Progress toward humanoids.</span></h2>
+          <p>Each level adds practical content and a visible outcome. Advanced progression remains sequential and depends on demonstrated skills, project evidence and safety readiness.</p>
           <div class="pathway-facts" aria-label="Course structure">
-            <span><strong>2</strong> entry categories</span><i></i><span><strong>120</strong> lessons</span><i></i><span><strong>26</strong> modules</span>
+            <span><strong>4</strong> learning levels</span><i></i><span><strong>120</strong> lessons</span><i></i><span><strong>26</strong> modules</span>
           </div>
         </div>
 
@@ -282,17 +256,23 @@
         <div class="pathway-panels">
           <article class="path-panel is-active" id="panel-foundation" role="tabpanel" aria-labelledby="tab-foundation" data-panel="foundation">
             <div class="path-panel__copy">
-              <div class="path-panel__meta"><span>12 modules</span><span>36 × 60 min</span><span>Classes 3–9</span></div>
-              <p class="path-panel__kicker">Entry category 01 · Foundation Robotics</p>
+              <div class="path-panel__meta"><span>Level 1</span><span>12 modules</span><span>36 × 60 min</span></div>
+              <p class="path-panel__kicker">Foundation Robotics &middot; open starting point</p>
               <h3>Discover cause and effect with your hands.</h3>
-              <p>Explore mechanisms, circuits, sensors, algorithms, feedback and safe robot design through age-adapted experiments.</p>
+              <p>Explore mechanisms, circuits, sensors, algorithms, feedback and safe robot design through practical experiments.</p>
               <div class="outcome-box"><span>Visible outcome</span><strong>A tested robot or safe model, a repeatable trial log and a clear explanation of one failure.</strong></div>
             </div>
-            <div class="path-panel__visual path-panel__visual--foundation" aria-hidden="true">
-              <div class="orbit orbit--one"></div><div class="orbit orbit--two"></div>
-              <div class="path-robot"><span></span><i></i><b></b></div>
-              <span class="visual-tag visual-tag--a">SENSE</span><span class="visual-tag visual-tag--b">BUILD</span><span class="visual-tag visual-tag--c">DEBUG</span>
-            </div>
+            <figure class="path-panel__visual path-panel__visual--foundation path-panel__visual--photo">
+              <img
+                src="assets/humanoid-learning-path.jpg"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+                alt="Photorealistic learning vision of a learner testing a small rover with an instructor in a robotics lab."
+              />
+              <figcaption>Level 1 learning vision &middot; observe, test and explain</figcaption>
+            </figure>
           </article>
           <article class="path-panel path-panel--advanced" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" data-panel="advanced" hidden>
             <div class="path-panel__copy">
@@ -328,6 +308,22 @@
         <p class="pathway-disclaimer"><strong>Advanced is one continuous programme:</strong> its phases are not separately selectable. A 12–18 DOF small humanoid remains an advanced project target—not a guaranteed result of attendance.</p>
       </section>
 
+      <section class="humanoid-outcome humanoid-outcome--summary section" id="humanoid-outcome" aria-labelledby="humanoid-outcome-title">
+        <div class="humanoid-outcome__copy">
+          <div class="humanoid-outcome__intro">
+            <p class="section-label section-label--light">Where the pathway leads</p>
+            <h2 id="humanoid-outcome-title">Prepared to build, program and work with <span>humanoid robots.</span></h2>
+            <p>By the final level, ready learners bring mechanics, electronics, sensing, programming and safe testing together in one integrated humanoid project.</p>
+          </div>
+          <ul>
+            <li><span>01</span><div><strong>Build the structure</strong><small>Understand joints, degrees of freedom, actuation, power and mechanical limits.</small></div></li>
+            <li><span>02</span><div><strong>Program the behaviour</strong><small>Connect sensing, motion planning, balance and feedback into testable routines.</small></div></li>
+            <li><span>03</span><div><strong>Test as an engineer</strong><small>Use supported trials, safe-stop habits, evidence and iteration to improve the system.</small></div></li>
+          </ul>
+          <p class="humanoid-outcome__truth"><strong>A realistic advanced destination:</strong> progression depends on readiness and demonstrated work. The programme prepares learners for humanoid engineering; attendance alone does not guarantee a completed robot.</p>
+        </div>
+      </section>
+
       <section class="safety section" id="safety" aria-labelledby="safety-title">
         <div class="safety-visual" aria-hidden="true">
           <div class="safety-grid"></div>
@@ -347,21 +343,21 @@
             <li><span>02</span><div><strong>Power-off rewiring & safe-stop practice</strong><small>Every powered floor run has a clear test area and a designated STOP role.</small></div></li>
             <li><span>03</span><div><strong>Readiness-gated humanoid work</strong><small>Simulation → joint rig → supported leg → supported stance → assisted steps.</small></div></li>
           </ul>
-          <p class="safety-truth"><strong>Claims must match evidence.</strong> Illustrations teach concepts; approved kit instructions and instructor checks govern real hardware.</p>
+          <p class="safety-truth"><strong>Claims must match evidence.</strong> Learning visuals communicate the pathway; approved kit instructions and instructor checks govern real hardware.</p>
         </div>
       </section>
 
       <section class="curriculum section" id="curriculum" aria-labelledby="curriculum-title">
         <div class="curriculum-intro">
           <div>
-            <p class="section-label">Curriculum by entry category</p>
-            <h2 id="curriculum-title">Two categories.<br /><span>120 connected lessons.</span></h2>
+            <p class="section-label">Curriculum by learning level</p>
+            <h2 id="curriculum-title">Four levels.<br /><span>120 connected lessons.</span></h2>
           </div>
           <p>Foundation covers Sessions 1–36. Advanced is one continuous programme across Applied, Competition and Humanoid phases in Sessions 37–120.</p>
         </div>
         <div class="curriculum-filter" role="tablist" aria-label="Filter curriculum by entry category" data-curriculum-filter>
-          <button type="button" class="is-active" data-filter="foundation" role="tab" aria-selected="true">Foundation <span>12</span></button>
-          <button type="button" data-filter="advanced" role="tab" aria-selected="false">Advanced <span>14</span></button>
+          <button type="button" class="is-active" data-filter="foundation" role="tab" aria-selected="true">Level 1 · Foundation <span>12</span></button>
+          <button type="button" data-filter="advanced" role="tab" aria-selected="false">Levels 2–4 · Advanced <span>14</span></button>
         </div>
         <p class="curriculum-scope-note">Applied, Competition and Humanoid labels below describe internal Advanced phases; they are not separate admission choices.</p>
         <div class="module-list" data-module-list></div>
@@ -417,7 +413,7 @@
         <div class="conversion-copy">
           <p class="section-label section-label--light">Start with a conversation</p>
           <h2 id="enquiry-title">Let’s plan the right first experience.</h2>
-          <p>Tell us the learner’s stage, preferred entry category and class mode. We’ll help confirm whether Foundation or an Advanced readiness review is the suitable starting point.</p>
+          <p>Tell us the learner’s current robotics experience, preferred starting point and class mode. We’ll help confirm whether Foundation or an Advanced readiness review is suitable.</p>
           <div class="contact-actions">
             <a class="contact-action contact-action--call" href="tel:7904562225">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h3l1.5 5-2 1.5a15 15 0 0 0 5 5L16 12l5 1.5v3c0 2-1.5 3.5-3.5 3.5C10 20 4 14 4 6.5 4 4.5 5 3 7 3Z" /></svg>
@@ -445,17 +441,17 @@
             </select>
           </label>
           <label>
-            <span>Learner stage</span>
+            <span>Current robotics experience</span>
             <select name="stage" required>
               <option value="">Choose one</option>
-              <option>Classes 3–4</option>
-              <option>Classes 5–6</option>
-              <option>Classes 7–9</option>
-              <option>Secondary / college / adult team</option>
+              <option>New to robotics</option>
+              <option>Some guided robotics experience</option>
+              <option>Can build and program independently</option>
+              <option>Advanced project or team experience</option>
             </select>
           </label>
           <fieldset>
-            <legend>Entry category to discuss</legend>
+            <legend>Starting point to discuss</legend>
             <div class="interest-pills">
               <label><input type="radio" name="category" value="Foundation" required /><span>Foundation</span></label>
               <label><input type="radio" name="category" value="Advanced readiness review" /><span>Advanced readiness review</span></label>
@@ -518,7 +514,7 @@
         <p>Experience the problem. Predict what happens. Test it. Then discover why it works.</p>
       </div>
       <div class="footer__links">
-        <div><strong>Explore</strong><a href="#pathway">Learning pathway</a><a href="#curriculum">26 modules</a><a href="#safety">Safety approach</a></div>
+        <div><strong>Explore</strong><a href="#offers">Offers &amp; updates</a><a href="#pathway">Learning levels</a><a href="#curriculum">26 modules</a><a href="#safety">Safety approach</a></div>
         <div><strong>Contact</strong><a href="tel:7904562225">Call 7904562225</a><a href="#contact">WhatsApp enquiry</a><a href="#location">Location & online classes</a></div>
       </div>
       <div class="footer__bottom">
